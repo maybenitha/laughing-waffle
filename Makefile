@@ -12,7 +12,7 @@ SFOXML    := sfo.xml
 
 CFLAGS  = -O2 -Wall -mcpu=cell $(MACHDEP) -I$(PORTLIBS)/include -I$(PORTLIBS)/include/SDL -I$(PSL1GHT)/ppu/include
 LDFLAGS = $(MACHDEP)
-LIBS    = -L$(PORTLIBS)/lib -L$(PSL1GHT)/ppu/lib -lSDL -lrsx -lgcm_sys -lio -lsysutil -lrt -llv2 -lm
+LIBS    = -L$(PORTLIBS)/lib -L$(PSL1GHT)/ppu/lib -lSDL -laudio -lrsx -lgcm_sys -lio -lsysutil -lrt -llv2 -lm
 
 all: $(TARGET).elf
 
