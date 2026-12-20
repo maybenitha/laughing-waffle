@@ -166,10 +166,10 @@ int main(int argc, char **argv) {
         }
 
         if (!dead) {
-            Uint8 *k = SDL_GetKeyState(NULL);
+            
             float dir = 0;
-            if (k[SDLK_LEFT]) dir -= 1;
-            if (k[SDLK_RIGHT]) dir += 1;
+            
+        
             if (SDL_NumJoysticks() > 0) {
                 SDL_Joystick *j = SDL_JoystickOpen(0);
                 int a = SDL_JoystickGetAxis(j, 0);
