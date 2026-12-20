@@ -1,7 +1,7 @@
 #include <SDL/SDL.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include <stdio.h>
 #define W 1280
 #define H 720
 #define N 8
@@ -91,9 +91,19 @@ static void knight(SDL_Surface *s, int x, int y, int k, Uint32 teal, Uint32 dark
 
 int main(int argc, char **argv) {
     (void)argc; (void)argv;
-    SDL_Init(SDL_INIT_VIDEO | SDL_INIT_JOYSTICK | SDL_INIT_TIMER);
+
+    FILE *lg = fopen("/dev_hdd0/tmp/dawn_log.txt", "w");
+    if (SDL_Init(SDL_INIT_VIDEO | SDL_INIT_JOYSTICK | SDL_INIT_TIMER) < 0) {
+        if (lg) { fprintf(lg, "init: %s\n", SDL_GetError()); fclose(lg); }
+        return 1;
+    }
     SDL_Surface *scr = SDL_SetVideoMode(W, H, 32, SDL_SWSURFACE);
-    if (!scr) return 1;
+    if (!scr) scr = SDL_SetVideoMode(W, H, 0, SDL_SWSURFACE | SDL_ANYFORMAT);
+    if (!scr) {
+        if (lg) { fprintf(lg, "video: %s\n", SDL_GetError()); fclose(lg); }
+        return 1;
+    }
+    if (lg) { fprintf(lg, "ok %dx%d bpp %d\n", scr->w, scr->h, scr->format->BitsPerPixel); fclose(lg); }
     if (SDL_NumJoysticks() > 0) SDL_JoystickOpen(0);
 
     Uint32 sky1 = SDL_MapRGB(scr->format, 59, 42, 90);
